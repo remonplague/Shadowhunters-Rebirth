@@ -125,7 +125,7 @@ function excSide(c) {
   if (!r) return null;
   if (r.k === "nephilim") return { k: "neph", n: r.raw ? String(r.raw).charAt(0).toUpperCase() + String(r.raw).slice(1) : "Nephilim" };
   if (r.k === "mondano") return { k: "mund", n: r.raw ? String(r.raw).charAt(0).toUpperCase() + String(r.raw).slice(1) : "Mondano con la Vista" };
-  return { k: "down", n: r.raw ? String(r.raw).charAt(0).toUpperCase() + String(r.raw).slice(1) : r.n };
+  return { k: "down " + "is-" + r.k, n: r.raw ? String(r.raw).charAt(0).toUpperCase() + String(r.raw).slice(1) : r.n };
 }
 window.excSide = excSide;
 window.incRole = excSide;
@@ -2115,7 +2115,7 @@ var WG_CONFIG = {
         var isNeph = race && race.k === "nephilim",
           gl = (race && race.gift) || "Doni";
         h +=
-          '<section class="al3-sh-sec ex-ds-sec shr-gifts"><h3 class="al-box-h"><span>' + esc(gl) + "</span>" + (isNeph ? "Quelle che la stele traccia pi&ugrave; spesso" : "Il dono del sangue") + "</h3>" +
+          '<section class="al3-sh-sec ex-ds-sec shr-gifts"><h3 class="al-box-h"><span>' + esc(gl) + "</span>" + (isNeph ? "Quelle che la stele traccia pi&ugrave; spesso" : ({ stregone: "Quello che la magia sa fare", fata: "Quello che le Corti concedono", vampiro: "Quello che il sangue concede", licantropo: "Quello che la luna concede", mondano: "Quello che la Vista mostra" }[race && race.k] || "Il dono del sangue")) + "</h3>" +
           '<div class="shr-glyphs' + (isNeph ? "" : " is-gift") + '">' +
           gifts
             .map(function (g, i) {
