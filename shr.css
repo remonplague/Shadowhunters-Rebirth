@@ -4739,3 +4739,24 @@ html.wg-light .shr-man-rune{color:#a3132c; filter:none}
 .shr-mblock .code{max-height:380px; overflow:auto!important; margin:0!important; border-radius:0 0 2px 2px!important; font:400 13px/1.65 'Courier New', monospace!important}
 .shr-mcopy{margin:0 0 0 auto; padding:7px 13px 6px; border:0; border-radius:999px; background:var(--forge); font:500 9.5px/1 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:#fff3ef; cursor:pointer}
 .shr-mcopy.is-ok{background:var(--gilt); color:#2a1d12}
+
+/* =====================================================================
+   SHADOWHUNTERS REBIRTH - ritocchi dopo il primo giro sul forum vero
+   ===================================================================== */
+/* i cerchi con la runa misurano quello che dicono */
+.shr-seal, .shr-q-r, .shr-ph-r, .shr-port-rune, .shr-pin i, .shr-po-rune, .shr-cn-b, .fc-tal-g{box-sizing:border-box!important}
+/* ForumFree centra il testo e restringe i div: nei blocchi della homepage si allinea a sinistra e si occupa tutta la cella */
+.shr-reb, .shr-hall, .shr-peoples, .shr-city, .shr-quick, .shr-reb *, .shr-hall *, .shr-peoples *, .shr-city *, .shr-quick *{text-align:left}
+.shr-cn, .shr-cn *, .shr-ph-l li, .shr-ph-l li *, .shr-not time, .shr-not time *{text-align:center!important}
+.shr-census>.shr-cn, .shr-side>div, .shr-hall>div, .shr-quick>a{width:auto!important; min-width:0; margin:0!important; box-sizing:border-box}
+.shr-alm, .shr-alm *{text-align:left}
+.shr-alm-l li>b, .shr-alm-l li>b *{text-align:right!important}
+/* la mappa tiene le sue proporzioni, e la colonna della voce la segue */
+.shr-atlas{min-height:0!important; grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}
+.shr-map{align-self:start; justify-self:stretch; width:100%!important; height:auto!important; margin:0!important}
+/* le sezioni: la parte alta occupa tutta la pergamena */
+.wg-card .wg-card-top{width:100%!important; max-width:none!important; margin:0!important; box-sizing:border-box; justify-content:start!important; justify-items:start!important; text-align:left!important}
+.wg-card .wg-card-top *{text-align:left!important}
+/* la runa nel cielo: tratto piu' sottile, piu' luce */
+.shr-sky-rune .shr-rune{stroke-width:1}
+.shr-sky-rune{filter:drop-shadow(0 0 6px #ff6a5a) drop-shadow(0 0 22px #ff2d45) drop-shadow(0 0 60px #c81e3a)}
