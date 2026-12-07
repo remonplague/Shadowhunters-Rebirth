@@ -1,0 +1,1513 @@
+/*==========================================================================
+ 01. font e palette generale
+ modifica soprattutto questo blocco per cambiare l'identità cromatica.========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Literata:opsz, wght@7..72, 400; 7..72, 600&family=manufacturing+consent&family=viga&display=swap');:root {--nero-assoluto: #050506;
+ --nero-fondo: #09090A;
+ --nero-pannello: #101012;
+ --grafite: #17171A;
+ --grafite-chiara: #202025;
+ --grafite-alta: #29282E;
+
+ --linea-scura: #242329;
+ --linea-media: #34313A;
+
+ --testo: #D7D4D9;
+ --testo-chiaro: #EFEDF0;
+ --testo-medio: #AAA6AE;
+ --testo-spento: #77737C;
+
+ --viola: #75647F;
+ --viola-scuro: #4F4356;
+ --viola-chiaro: #A99CAD;
+ --viola-pallido: #C3BAC6;
+
+ --rosso: #A95E68;
+
+ --larghezza-skin: 1200px;
+ --colonna-utente: 220px;
+ --avatar-topic: 100px}
+
+
+/*==========================================================================
+ 02. reset e base forumfree========================================================================== */
+
+html {min-height: 100%;
+ background: var(--nero-assoluto)}
+
+body {margin: 0;
+ padding: 0;
+ min-height: 100%;
+ text-align: center;
+ font: 11px/1.65 Viga, Verdana, Tahoma, Arial, sans-serif;
+ color: var(--testo-medio);
+ background:
+ radial-gradient(circle at 15% 15%, rgba(117, 100, 127, .08), transparent 28%),
+ radial-gradient(circle at 85% 72%, rgba(117, 100, 127, .05), transparent 25%),
+ linear-gradient(180deg, #0B0B0D 0%, #050506 100%);
+ background-attachment: fixed}
+
+* {box-sizing: border-box;
+ word-wrap: break-word}
+
+div,
+table,
+.tabs.top,
+.tabs.bottom {margin-left: auto;
+ margin-right: auto}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {margin: 0;
+ padding: 0;
+ font-size: 1em;
+ font-weight: inherit}
+
+a {color: var(--viola-chiaro);
+ text-decoration: none;
+ transition: color .25s ease, background .25s ease, border-color .25s ease}
+
+a:hover {color: var(--testo-chiaro)}
+
+img {max-width: 100%;
+ height: auto;
+ border: 0}
+
+input,
+select,
+button,
+label {vertical-align: middle}
+
+input,
+select,
+button,
+label,
+.up,
+.u_status {cursor: pointer}
+
+input[type="text"],
+input[type="password"],
+textarea {cursor: text}
+
+form {margin: 0;
+ padding: 0}::selection {color: var(--testo-chiaro);
+ background: var(--viola-scuro)}
+
+*::-webkit-scrollbar {width: 7px;
+ height: 5px;
+ background: var(--nero-assoluto)}
+
+*::-webkit-scrollbar-track {background: var(--nero-pannello)}
+
+*::-webkit-scrollbar-thumb {background: var(--linea-media);
+ border: 1px solid var(--nero-assoluto)}
+
+*::-webkit-scrollbar-thumb:hover {background: var(--viola-scuro)}
+
+
+/*==========================================================================
+ 03. larghezza, contenitore e cornice generale========================================================================== */
+
+.container,
+.containersix,
+.tabs.top,
+.tabs.bottom {width: calc(100% - 40px);
+ max-width: var(--larghezza-skin)}
+
+.container,
+.containersix {position: relative;
+ margin: 28px auto;
+ padding: 22px;
+ background: var(--nero-pannello);
+ border: 18px solid var(--nero-assoluto);
+ outline: 1px solid var(--linea-scura);
+ box-shadow:
+ 0 0 0 8px #0D0D0F,
+ 0 22px 70px rgba(0, 0, 0, .58)}
+
+.skin_tbl,
+.mback,
+table.mainbg {width: 100%}
+
+.skin_tbl {color: var(--testo-medio);
+ background: var(--grafite);
+ border: 1px solid var(--linea-scura)}
+
+.mback {background:
+ linear-gradient(135deg, rgba(255, 255, 255, .012) 25%, transparent 25%) 0 0 / 12px 12px,
+ linear-gradient(315deg, rgba(255, 255, 255, .01) 25%, transparent 25%) 0 0 / 12px 12px,
+ var(--nero-fondo);
+ box-shadow: inset 0 0 0 5px var(--nero-assoluto)}
+
+.mleft_top,
+.mleft,
+.mleft_bottom,
+.mright_top,
+.mright,
+.mright_bottom,
+.msub {display: none}
+
+.topic .mback_left,
+.topic .mback_right {display: none}
+
+#cleardiv {clear: both}
+
+
+/*==========================================================================
+ 04. header e logo========================================================================== */
+
+.logo {margin: 0 0 26px}
+
+.header {width: calc(100% - 40px);
+ max-width: var(--larghezza-skin);
+ margin: 28px auto 0;
+ padding: 6px;
+ background: var(--nero-assoluto);
+ border: 14px solid #0D0D0F;
+ outline: 1px solid var(--linea-media);
+ box-shadow: inset 0 0 0 4px var(--nero-assoluto)}
+
+.header a {display: table;
+ width: 100%;
+ min-height: 210px;
+ color: var(--testo-chiaro);
+ background:
+ linear-gradient(90deg, rgba(5, 5, 6, .96) 0%, rgba(5, 5, 6, .74) 45%, rgba(5, 5, 6, .15) 100%),
+ linear-gradient(135deg, #242229 0%, #0C0C0E 52%, #19171D 100%);
+ box-shadow:
+ inset 0 1px rgba(255, 255, 255, .05),
+ inset 0 -55px 90px rgba(0, 0, 0, .58)}
+
+.header span {display: table-cell;
+ padding: 35px 65px;
+ vertical-align: middle;
+ text-align: left;
+ font-family: "Manufacturing Consent", Georgia, serif;
+ font-size: 56px;
+ line-height: .9;
+ text-transform: lowercase;
+ letter-spacing: 2px;
+ text-shadow: 0 3px 20px #000}
+
+.header a:hover {color: var(--viola-pallido)}
+
+/* Per usare una testata grafica, aggiungi qui una background-image. */
+.header h1 {background-position: center;
+ background-size: cover}
+
+
+/*==========================================================================
+ 05. menu principale e dropdown========================================================================== */
+
+.menuwrap {position: relative;
+ z-index: 9;
+ overflow: visible;
+ width: 100%;
+ margin: 0 0 34px;
+ padding: 12px 18px;
+ color: var(--testo-medio);
+ background: #0B0B0D;
+ border-top: 1px solid var(--linea-scura);
+ border-bottom: 3px solid var(--viola-scuro);
+ box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+ font-family: viga, arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.menuwrap ul {margin: 0;
+ padding: 0;
+ list-style: none;
+ text-align: left}
+
+.menuwrap > .left {float: left}
+
+.menuwrap > .right {float: right}
+
+.menuwrap li {position: relative;
+ display: inline-block;
+ margin: 0;
+ padding: 0;
+ vertical-align: middle;
+ line-height: 34px}
+
+.menuwrap a {display: block;
+ padding: 0 11px;
+ color: var(--testo-medio);
+ font-size: 9px;
+ font-weight: 700;
+ letter-spacing: 1px}
+
+.menuwrap > ul > .menu > a,
+.menuwrap > .left > .menu > a,
+.menuwrap > .right > .menu > a {font-family: bungee, arial, sans-serif;
+ font-size: 13px;
+ font-weight: 400;
+ letter-spacing: 0}
+
+.menuwrap a:hover,
+.menu:hover > a {color: var(--viola-pallido)}
+
+.menuwrap .nick {display: inline-block;
+ margin: 0 10px 0 4px;
+ padding: 0 2px 4px;
+ color: var(--viola-chiaro);
+ border-bottom: 2px solid var(--viola-scuro);
+ font-family: "Manufacturing Consent", Georgia, serif;
+ font-size: 31px;
+ font-weight: 400;
+ line-height: 1;
+ text-transform: lowercase;
+ letter-spacing: 1px}
+
+.menuwrap b {color: var(--viola-chiaro)}
+
+.menuwrap em {display: inline-block;
+ padding: 2px 6px !important;
+ color: var(--testo-chiaro);
+ background: var(--viola-scuro);
+ border-radius: 0 !important;
+ font-size: 8px;
+ font-style: normal;
+ line-height: 1.4}
+
+.menuwrap .avatar {width: 20px;
+ height: 20px;
+ overflow: hidden}
+
+.menuwrap .avatar img {width: 100%;
+ min-height: 100%;
+ object-fit: cover}
+
+/* Avatar utente rivelato al passaggio, senza coordinate legate ai singoli link. */
+.menuwrap > .left > li:first-child {position: relative}
+
+.menuwrap > .left > li:first-child > a > .avatar {position: absolute;
+ top: calc(100% + 12px);
+ left: 0;
+ z-index: 9;
+ width: 92px;
+ height: 92px;
+ padding: 5px;
+ background: var(--nero-assoluto);
+ border: 5px solid var(--grafite-alta);
+ opacity: 0;
+ visibility: hidden;
+ transform: translatey(-8px);
+ transition: opacity .25s ease, transform .25s ease, visibility .25s ease}
+
+.menuwrap > .left > li:first-child:hover > a > .avatar {opacity: 1;
+ visibility: visible;
+ transform: translatey(0)}
+
+.menuwrap .menu > ul {display: block;
+ position: absolute;
+ top: 100%;
+ left: 0;
+ z-index: 9;
+ min-width: 180px;
+ padding: 6px;
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-media);
+ border-top: 3px solid var(--viola-scuro);
+ box-shadow: 0 12px 28px rgba(0, 0, 0, .55);
+ opacity: 0;
+ visibility: hidden;
+ transform: translatey(7px);
+ transition: opacity .2s ease, transform .2s ease, visibility .2s ease}
+
+.menuwrap .right .menu > ul {right: 0;
+ left: auto}
+
+.menuwrap .menu:hover > ul {opacity: 1;
+ visibility: visible;
+ transform: translatey(0)}
+
+.menuwrap .menu li {display: block !important;
+ margin: 3px 0;
+ padding: 0;
+ line-height: 1.4;
+ background: var(--grafite);
+ border-left: 3px solid transparent}
+
+.menuwrap .menu li:hover {background: var(--grafite-chiara);
+ border-left-color: var(--viola)}
+
+.menuwrap .menu li a,
+.menuwrap .menu li strong {display: block;
+ padding: 7px 9px !important;
+ font-family: viga, arial, sans-serif !important;
+ font-size: 9px !important;
+ letter-spacing: 1px}
+
+.menuwrap .menu li a {color: var(--testo-medio) !important}
+
+.menuwrap .menu li strong {color: var(--viola-chiaro)}
+
+.left .submenu ul {top: 0;
+ left: 100%}
+
+.right .submenu ul {top: 0;
+ right: 100%;
+ left: auto}
+
+.menuwrap form {display: inline-block;
+ padding: 0 5px}
+
+.menuwrap input,
+.menuwrap select {width: auto;
+ max-width: 95px;
+ padding: 5px 7px;
+ color: var(--testo);
+ background: var(--grafite);
+ border: 1px solid var(--linea-media);
+ border-radius: 0;
+ font: 9px viga, arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.menuwrap input:focus,
+.menuwrap select:focus {outline: none;
+ border-color: var(--viola);
+ background: var(--grafite-chiara)}
+
+.menuwrap input[type="submit"] {color: var(--testo-chiaro);
+ background: var(--viola-scuro);
+ border-color: var(--viola-scuro)}
+
+#m_up a {padding-right: 0}
+
+#c_up {position: absolute;
+ right: 10px;
+ bottom: 10px;
+ opacity: .55}
+
+#f_up {position: fixed;
+ right: 18px;
+ bottom: 18px;
+ z-index: 9;
+ opacity: .8}
+
+#c_up:hover,
+#f_up:hover {opacity: 1}
+
+
+/*==========================================================================
+ 06. navigazione e tabs========================================================================== */
+
+.nav {margin: 16px 0 7px !important;
+ padding: 8px 0;
+ text-align: left;
+ font: 9px viga, arial, sans-serif;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.nav li {display: inline}
+
+.nav li:after {content: " / ";
+ padding: 0 5px;
+ color: var(--linea-media)}
+
+.nav li:last-child:after {content: ""}
+
+.nav a {color: var(--viola-chiaro)}
+
+.nav a:hover {color: var(--testo-chiaro)}
+
+.tabs {margin: 0;
+ padding: 0;
+ list-style: none;
+ font-family: viga, arial, sans-serif;
+ letter-spacing: .8px}
+
+.tabs li {display: inline-block;
+ margin: 0 0 0 4px;
+ padding: 0;
+ vertical-align: bottom;
+ white-space: nowrap}
+
+.tabs li:first-child {margin-left: 0}
+
+.tabs a {display: block;
+ padding: 6px 11px;
+ color: var(--testo-spento);
+ background: var(--nero-assoluto);
+ border: 1px solid var(--linea-scura);
+ border-bottom: 3px solid var(--linea-media);
+ font-size: 9px;
+ font-weight: 700;
+ text-transform: uppercase}
+
+.tabs a:hover,
+.tabs .current a {color: var(--testo-chiaro);
+ background: var(--grafite-chiara);
+ border-bottom-color: var(--viola)}
+
+.tabs.top {position: relative;
+ top: 18px;
+ z-index: 3;
+ text-align: right}
+
+.tabs.bottom {position: relative;
+ bottom: 18px;
+ z-index: 3;
+ text-align: right}
+
+.tabs.no_rotate li {display: block;
+ margin: 4px 0 0}
+
+
+/*==========================================================================
+ 07. titoli delle tabelle e barre========================================================================== */
+
+.mtitle {padding: 11px 22px 7px;
+ text-align: right;
+ color: var(--viola-chiaro);
+ font: 34px/.9 "Manufacturing Consent", Georgia, serif;
+ font-weight: 400;
+ text-transform: lowercase;
+ letter-spacing: 1px}
+
+.mdesc {color: var(--testo-spento);
+ font-family: literata, georgia, serif;
+ font-size: 11px;
+ font-weight: 400}
+
+.title,
+.darkbar,
+.sunbar,
+.title2 {color: var(--testo-medio);
+ background: var(--nero-fondo) !important;
+ border-color: var(--linea-scura)}
+
+.title,
+.darkbar,
+.sunbar {padding: 7px 10px;
+ font-size: 9px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.board .title {display: none}
+
+
+/*==========================================================================
+ 08. homepage: struttura board========================================================================== */
+
+.board {margin-bottom: 24px}
+
+.board .skin_tbl {margin: 0;
+ background: transparent;
+ border: 0}
+
+.board .main_list,
+.board .big_list,
+.forum .main_list,
+.forum .big_list {margin: 0;
+ padding: 0;
+ list-style: none}
+
+.board .main_list > li,
+.board .big_list > li,
+.board .list > li {position: relative;
+ margin: 5px 0;
+ padding: 8px 0;
+ color: var(--testo-medio);
+ background: var(--grafite);
+ border: 3px solid var(--grafite-chiara);
+ transition: background .25s ease, border-color .25s ease}
+
+.board .main_list > li:nth-child(even),
+.board .big_list > li:nth-child(even),
+.board .list > li:nth-child(even) {background: #141417}
+
+.board .main_list > li:hover,
+.board .big_list > li:hover,
+.board .list > li:hover {background: var(--grafite-chiara);
+ border-color: var(--linea-media)}
+
+.board .on {border-color: var(--viola-scuro) !important}
+
+.board .on:before {content: "";
+ position: absolute;
+ top: 0;
+ bottom: 0;
+ left: 0;
+ width: 4px;
+ background: var(--viola)}
+
+.board .aa,
+.board .bb,
+.board .yy,
+.board .zz {display: inline-block;
+ margin: 0;
+ vertical-align: middle}
+
+.board .aa {width: 7%;
+ min-height: 44px;
+ text-align: center}
+
+.board .aa img {max-width: 38px;
+ opacity: .72;
+ filter: grayscale(100%) contrast(.85);
+ transition: opacity .25s ease, filter .25s ease}
+
+.board li:hover .aa img,
+.board .on .aa img {opacity: 1;
+ filter: grayscale(0) contrast(1)}
+
+.board .bb {width: 52%;
+ padding: 4px 13px !important;
+ text-align: left}
+
+.board .bb > a,
+.board .bb .web a,
+.board .bb strong a {color: var(--testo-chiaro);
+ font-family: bungee, arial, sans-serif;
+ font-size: 14px;
+ font-weight: 400;
+ letter-spacing: 0}
+
+.board .bb > a:hover,
+.board .bb .web a:hover,
+.board .bb strong a:hover {color: var(--viola-pallido)}
+
+.board .desc {max-height: 63px;
+ margin-top: 4px;
+ overflow-y: auto;
+ color: var(--testo-spento);
+ font: 10px/1.45 Literata, Georgia, serif;
+ text-align: justify}
+
+.board .mods,
+.board .subs {margin-top: 5px;
+ color: var(--testo-spento);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: .8px}
+
+.board .yy {width: 15%;
+ padding: 12px 8px !important;
+ text-align: center;
+ color: var(--testo-spento);
+ background: var(--nero-fondo);
+ border-left: 1px solid var(--linea-scura);
+ border-right: 1px solid var(--linea-scura);
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.board .yy em {display: block;
+ padding: 0 !important;
+ color: var(--viola-chiaro);
+ background: transparent;
+ font-size: 13px !important;
+ font-style: normal}
+
+.board .zz {width: 24%;
+ padding: 7px 12px !important;
+ text-align: left;
+ font-size: 9px}
+
+.board .zz .where {width: 100%;
+ overflow: hidden;
+ color: var(--testo);
+ text-overflow: ellipsis;
+ white-space: nowrap}
+
+.board .zz .where a {color: var(--testo)}
+
+.board .zz .who a {color: var(--viola-chiaro);
+ font-style: italic}
+
+.board .zz .when {color: var(--testo-spento);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: .7px}
+
+
+/*==========================================================================
+ 09. sezione interna: lista discussioni .forum========================================================================== */
+
+.forum .skin_tbl {margin: 0;
+ background: transparent;
+ border: 0}
+
+.forum .main_list > li,
+.forum .big_list > li,
+.forum .list > li {position: relative;
+ margin: 5px 0;
+ padding: 8px 0;
+ background: var(--grafite);
+ border: 3px solid var(--grafite-chiara);
+ transition: background .25s ease, border-color .25s ease}
+
+.forum .main_list > li:nth-child(even),
+.forum .big_list > li:nth-child(even),
+.forum .list > li:nth-child(even) {background: #141417}
+
+.forum .main_list > li:hover,
+.forum .big_list > li:hover,
+.forum .list > li:hover {background: var(--grafite-chiara);
+ border-color: var(--linea-media)}
+
+.forum .annuncio {background: #101012 !important;
+ border-left-color: var(--viola) !important}
+
+.forum .importante {background: #19171C !important;
+ border-left-color: var(--viola-chiaro) !important}
+
+.forum .aa,
+.forum .bb,
+.forum .xx,
+.forum .yy,
+.forum .zz {display: inline-block;
+ margin: 0;
+ vertical-align: middle}
+
+.forum .aa {width: 6%;
+ text-align: center;
+ color: var(--linea-media);
+ font-size: 24px}
+
+.forum .bb {width: 43%;
+ padding: 6px 12px !important;
+ text-align: left}
+
+.forum .bb > a,
+.forum .bb strong a {color: var(--testo-chiaro);
+ font-family: bungee, arial, sans-serif;
+ font-size: 13px;
+ font-weight: 400}
+
+.forum .bb > a:hover,
+.forum .bb strong a:hover {color: var(--viola-pallido)}
+
+.forum .bb .desc {margin-top: 4px;
+ color: var(--testo-spento);
+ font: 10px/1.45 Literata, Georgia, serif}
+
+.forum .xx,
+.forum .yy {width: 12%;
+ padding: 10px 5px !important;
+ text-align: center;
+ background: var(--nero-fondo);
+ border-left: 1px solid var(--linea-scura);
+ color: var(--testo-spento);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.forum .xx a {display: inline-block;
+ padding: 3px 6px;
+ color: var(--testo-chiaro) !important;
+ background: var(--viola-scuro);
+ font-size: 8px;
+ letter-spacing: .8px}
+
+.forum .yy em {display: block;
+ padding: 0 !important;
+ color: var(--viola-chiaro);
+ background: transparent;
+ font-size: 12px !important;
+ font-style: normal}
+
+.forum .zz {width: 24%;
+ padding: 6px 12px !important;
+ text-align: left;
+ font-size: 9px}
+
+.forum .zz .where {overflow: hidden;
+ color: var(--testo);
+ text-overflow: ellipsis;
+ white-space: nowrap}
+
+.forum .zz .who a {color: var(--viola-chiaro) !important;
+ font-style: italic}
+
+.forum .zz .when {color: var(--testo-spento);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: .7px}
+
+.forum .title.top {display: block;
+ color: var(--testo-spento);
+ background: var(--nero-fondo) !important;
+ font-size: 8px !important;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+
+/*==========================================================================
+ 10. topic: struttura generale delle discussioni========================================================================== */
+
+.topic .skin_tbl {margin: 15px 0 !important;
+ background: transparent;
+ border: 0 !important}
+
+.topic .mtitle {padding-right: 20px;
+ font-size: 29px}
+
+.topic .mainbg,
+.topic .mback {background: transparent;
+ border: 0;
+ box-shadow: none}
+
+.post {margin: 10px 0;
+ padding: 0;
+ color: var(--testo-medio);
+ background: var(--grafite-alta);
+ border: 20px solid var(--grafite-alta);
+ box-shadow: 0 6px 18px rgba(0, 0, 0, .25)}
+
+.post:nth-child(even) {background: #242329;
+ border-color: #242329}
+
+.post .title2.top,
+.post .title2.bottom {background: var(--nero-pannello) !important;
+ border: 0}
+
+.post .top .left,
+.post .center .left {width: var(--colonna-utente);
+ min-width: var(--colonna-utente);
+ max-width: var(--colonna-utente);
+ padding: 0 12px;
+ text-align: center;
+ vertical-align: top;
+ background: var(--nero-pannello)}
+
+.post .top .right,
+.post .center .right {padding: 10px 0;
+ text-align: left;
+ vertical-align: top}
+
+.post .right {padding-left: 15px !important}
+
+.post .bottom {font-size: 9px}
+
+.post .nick {width: 100%;
+ padding: 11px 6px 9px;
+ overflow: hidden;
+ text-align: left;
+ color: var(--viola-chiaro);
+ border-bottom: 2px solid var(--linea-scura);
+ font: 31px/.8 "Manufacturing Consent", Georgia, serif;
+ text-transform: lowercase;
+ letter-spacing: 1px;
+ text-overflow: ellipsis;
+ white-space: nowrap}
+
+.post .nick a {color: var(--viola-chiaro) !important;
+ font-weight: 400}
+
+.post .nick a:hover {color: var(--testo-chiaro) !important}
+
+.post .when,
+.post .who {color: var(--testo-spento);
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.post .title2.top .right .lt a {color: var(--testo-medio)}
+
+.post .title2.top .right .lt a:hover {color: var(--viola-chiaro)}
+
+.post .points {margin-left: 15%;
+ color: var(--testo-spento)}
+
+.post .points em {font-size: 13px}
+
+.points_pos {color: var(--viola-chiaro)}
+
+.points_neg {color: var(--rosso)}
+
+.post .right .mini_buttons.rt img {display: none}
+
+.post .right .mini_buttons.rt a {display: inline-block;
+ padding: 4px 7px;
+ color: var(--testo-chiaro) !important;
+ background: var(--viola-scuro);
+ border: 1px solid var(--viola-scuro);
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: .8px}
+
+.post .right .mini_buttons.rt a:hover {background: var(--grafite-chiara);
+ border-color: var(--viola)}
+
+
+/*==========================================================================
+ 11. topic: avatar e dettagli utente========================================================================== */
+
+.post .details {position: relative;
+ width: 100%;
+ padding: 8px 0 20px;
+ overflow: visible !important;
+ color: var(--testo-spento);
+ font-size: 9px}
+
+.post .avatar {display: block;
+ width: calc(var(--avatar-topic) + 18px);
+ height: calc(var(--avatar-topic) + 18px);
+ margin: 14px auto;
+ padding: 4px;
+ overflow: hidden;
+ background: var(--nero-assoluto);
+ border: 5px solid var(--grafite-alta);
+ outline: 1px solid var(--linea-media)}
+
+.post .avatar img {width: var(--avatar-topic);
+ height: var(--avatar-topic);
+ max-width: var(--avatar-topic);
+ max-height: var(--avatar-topic);
+ object-fit: cover;
+ filter: saturate(.72) contrast(1.05)}
+
+.post .avatar:hover img {filter: saturate(1) contrast(1)}
+
+.post .details p,
+.post .details dl {display: block;
+ margin: 0 0 3px;
+ padding: 5px 0 7px;
+ text-align: left;
+ color: var(--testo-spento);
+ border-bottom: 2px solid #1B1B1F}
+
+.post .details dt,
+.post .details dd {display: inline;
+ margin: 0 4px 0 0}
+
+.post .details dt {padding: 2px 4px;
+ color: var(--testo-chiaro);
+ background: var(--viola-scuro);
+ font-size: 7px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: .8px}
+
+.post .details dd {color: var(--testo-medio)}
+
+.post .details .u_group,
+.post .details .u_posts {display: block}
+
+.post .details .u_group a,
+.post .details .u_posts a {color: var(--viola-chiaro)}
+
+.post .details .signature {display: none}
+
+.br_status {display: none}
+
+
+/*==========================================================================
+ 12. topic: contenuto del messaggio e firma========================================================================== */
+
+.color {min-height: 170px;
+ padding: 10px 18px 24px;
+ color: var(--testo);
+ font: 13px/1.75 Literata, Georgia, serif;
+ text-align: justify}
+
+.color a {color: var(--viola-pallido);
+ font-weight: 600}
+
+.color a:hover {color: var(--testo-chiaro)}
+
+.color hr {height: 0;
+ border: 0;
+ border-top: 2px solid var(--linea-media)}
+
+.edit {color: var(--testo-spento);
+ font-size: 9px}
+
+.signature {width: 100%;
+ max-height: 260px;
+ margin-top: 28px;
+ padding-top: 15px;
+ overflow: auto;
+ border-top: 1px solid var(--linea-media);
+ color: var(--testo-spento)}
+
+.fancyborder,
+.bottomborder {display: none !important}
+
+
+/*==========================================================================
+ 13. citazioni, spoiler e codice========================================================================== */
+
+.quote,
+.code,
+.spoiler {margin: 12px 0;
+ padding: 12px 14px;
+ color: var(--testo-medio);
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-scura);
+ border-left: 4px solid var(--viola-scuro);
+ font-family: literata, georgia, serif}
+
+.quote .quote,
+.code .code,
+.spoiler .spoiler {background: var(--grafite);
+ border-left-color: var(--linea-media)}
+
+.quote_top,
+.code_top {margin: 12px 0 5px !important;
+ color: var(--testo-spento);
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.quote_top:before {content: "quote"}
+
+.code_top:before {content: "code"}
+
+.spoiler .code_top:before {content: "spoiler"}
+
+.quote_top:before,
+.code_top:before,
+.spoiler .code_top:before {display: inline-block;
+ margin-right: 7px;
+ padding: 3px 6px;
+ color: var(--testo-chiaro);
+ background: var(--viola-scuro);
+ font: 7px viga, arial, sans-serif;
+ letter-spacing: 1px}
+
+
+/*==========================================================================
+ 14. profilo utente
+ non vengono alterati i display interni delle tab.========================================================================== */
+
+.profile .tabs {width: 100%;
+ padding: 0;
+ text-align: left;
+ background: var(--nero-assoluto);
+ border-bottom: 1px solid var(--linea-media)}
+
+.profile .tabs li {margin: 0}
+
+.profile .tabs a {padding: 9px 14px;
+ color: var(--testo-spento);
+ background: transparent !important;
+ border: 0;
+ border-bottom: 3px solid transparent;
+ font-size: 9px}
+
+.profile .tabs a:hover,
+.profile .tabs .current a {color: var(--testo-chiaro);
+ background: var(--grafite) !important;
+ border-bottom-color: var(--viola)}
+
+.profile .skin_tbl {margin-top: 0 !important;
+ padding: 14px;
+ text-align: center;
+ background: var(--grafite);
+ border: 0}
+
+.profile .reserved.left {width: 35%;
+ padding: 15px;
+ vertical-align: top;
+ background: var(--nero-pannello)}
+
+.profile .reserved.right {width: 61%;
+ padding: 15px;
+ vertical-align: top;
+ overflow-x: auto;
+ background: #19181C}
+
+.profile h2 {display: block;
+ margin: 0 0 18px;
+ padding: 15px;
+ background: var(--nero-assoluto);
+ border-bottom: 3px solid var(--viola-scuro)}
+
+.profile h2 .avatar {display: block;
+ width: 130px;
+ height: 130px;
+ margin: 0 auto 12px;
+ padding: 5px;
+ overflow: hidden;
+ background: var(--nero-pannello);
+ border: 8px solid var(--grafite-alta);
+ outline: 1px solid var(--linea-media)}
+
+.profile h2 .avatar img {width: 100%;
+ height: 100%;
+ object-fit: cover}
+
+.profile .nick {display: inline-block;
+ margin: 8px 0;
+ color: var(--viola-chiaro);
+ font: 36px/.9 "Manufacturing Consent", Georgia, serif;
+ text-transform: lowercase;
+ letter-spacing: 1px}
+
+.profile .left dl,
+.profile .main_list dl {margin: 6px 0;
+ padding: 0;
+ text-align: left;
+ background: var(--grafite);
+ border-bottom: 2px solid var(--nero-assoluto)}
+
+.profile .left dt,
+.profile .main_list dt {display: inline-block;
+ width: 31%;
+ margin: 0 5px 0 0;
+ padding: 6px 7px;
+ color: var(--testo-chiaro);
+ background: var(--viola-scuro);
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: .8px;
+ vertical-align: top}
+
+.profile .left dd,
+.profile .main_list dd {display: inline-block;
+ width: 65%;
+ margin: 0;
+ padding: 6px 5px;
+ color: var(--testo-medio);
+ text-align: left}
+
+.profile .mini_buttons a {display: inline-block;
+ margin: 3px;
+ padding: 4px 7px;
+ color: var(--testo-chiaro) !important;
+ background: var(--viola-scuro);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: .8px}
+
+.profile .mini_buttons a:hover {background: var(--grafite-alta)}
+
+.profile #tab4 * {max-width: 100%}
+
+.profile-search dt {display: none !important}
+
+.profile-search dd {width: 100% !important;
+ text-align: center !important}
+
+
+/*==========================================================================
+ 15. statistiche, online e gruppi========================================================================== */
+
+.stats,
+.online,
+.group,
+.members {margin-top: 10px}
+
+.stats .skin_tbl,
+.online .skin_tbl,
+.group .skin_tbl,
+.members .skin_tbl {background: var(--nero-fondo)}
+
+.stats .main_list > li,
+.online .main_list > li,
+.group .main_list > li,
+.members .main_list > li,
+.stats .list > li,
+.online .list > li,
+.group .list > li,
+.members .list > li {margin: 4px 0;
+ padding: 9px;
+ background: var(--grafite);
+ border: 1px solid var(--linea-scura)}
+
+.stats .aa,
+.online .aa {color: var(--viola-chiaro)}
+
+.users,
+.groups,
+.lastreg,
+.birthday {margin: 6px 0 2px;
+ padding: 0;
+ list-style: none}
+
+.users li {display: inline}
+
+.users li:before {content: " / ";
+ color: var(--linea-media)}
+
+.users li:first-child:before {content: ""}
+
+.groups dd {display: inline-block}
+
+.groups dd:before {content: "[";
+ color: var(--testo-spento)}
+
+.groups dd:after {content: "]";
+ color: var(--testo-spento)}
+
+
+/*==========================================================================
+ 16. tagboard e chat========================================================================== */
+
+.tag,
+.chat {margin-bottom: 22px}
+
+.tag .skin_tbl,
+.chat .skin_tbl {background: var(--nero-fondo)}
+
+.tag .mainbg,
+.chat .mainbg {padding: 10px;
+ background: var(--grafite)}
+
+.tag .list,
+.side_tag .list {margin: 0;
+ padding: 0;
+ list-style: none;
+ font-size: 9px}
+
+.tag li,
+.side_tag li {margin: 3px 0;
+ padding: 6px 8px;
+ text-align: left;
+ color: var(--testo-medio);
+ background: var(--nero-pannello);
+ border-left: 3px solid var(--linea-media)}
+
+.tag li:nth-child(even),
+.side_tag li:nth-child(even) {background: #151519}
+
+.tag a.nickname,
+.tag a b {color: var(--viola-pallido) !important;
+ font-size: 8px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: .8px}
+
+.tag .when {color: var(--testo-spento)}
+
+.tag .ww {padding: 5px;
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-scura)}
+
+
+/*==========================================================================
+ 17. paginazione========================================================================== */
+
+.pages,
+.pages2 {margin: 0;
+ padding: 0;
+ list-style: none;
+ font-size: 9px}
+
+.pages {text-align: left}
+
+.pages li,
+.pages2 li {display: inline-block;
+ margin: 2px;
+ padding: 0;
+ vertical-align: middle}
+
+.pages .current:before,
+.pages .current:after,
+.pages .lastpost:before,
+.pages .lastpost:after,
+.pages2:before,
+.pages2:after {content: ""}
+
+.pages li a,
+.pages .current,
+.pages2 a:link,
+.pages2 a:visited {display: inline-block;
+ padding: 3px 6px;
+ color: var(--testo-medio) !important;
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-media)}
+
+.pages li a:hover,
+.pages2 a:hover {color: var(--testo-chiaro) !important;
+ border-color: var(--viola)}
+
+.pages .current {color: var(--testo-chiaro) !important;
+ background: var(--viola-scuro);
+ border-color: var(--viola-scuro)}
+
+.top .pages {padding-bottom: 12px;
+ text-align: center}
+
+.bottom .pages {padding-top: 15px;
+ text-align: center}
+
+
+/*==========================================================================
+ 18. bottoni, input ed editor========================================================================== */
+
+.codebuttons,
+.forminput,
+.textinput,
+select.forminput {padding: 6px 8px;
+ color: var(--testo-medio);
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-media) !important;
+ border-radius: 0 !important;
+ box-shadow: none !important;
+ font: 9px viga, arial, sans-serif;
+ letter-spacing: .6px}
+
+.codebuttons:hover,
+.forminput:hover {color: var(--testo-chiaro);
+ background: var(--grafite-chiara);
+ border-color: var(--viola) !important}
+
+.textinput:focus,
+.forminput:focus {outline: none;
+ border-color: var(--viola) !important;
+ background: var(--grafite)}
+
+[rows].textinput {padding: 12px;
+ color: var(--testo);
+ font: 13px/1.55 Literata, Georgia, serif;
+ letter-spacing: 0}
+
+.buttons {padding: 15px 0;
+ text-align: right}
+
+.buttons img {display: none}
+
+.buttons span,
+.darkbar button.forminput,
+.darkbar input.forminput,
+.fast.send input.forminput {display: inline-block;
+ margin: 3px;
+ padding: 7px 15px !important;
+ color: var(--testo-chiaro) !important;
+ background: var(--viola-scuro) !important;
+ border: 1px solid var(--viola-scuro) !important;
+ font: 24px/.9 "Manufacturing Consent", Georgia, serif;
+ font-weight: 400;
+ text-transform: lowercase}
+
+.buttons span:hover,
+.darkbar button.forminput:hover,
+.darkbar input.forminput:hover,
+.fast.send input.forminput:hover {background: var(--grafite-alta) !important;
+ border-color: var(--viola) !important}
+
+.mini_buttons a {display: inline-block;
+ margin-left: 8px;
+ font-size: 8px;
+ font-weight: 700;
+ line-height: 2;
+ text-transform: uppercase}
+
+.mini_buttons > *:first-child {margin-left: 0 !important}
+
+.fast.send {margin-top: 18px}
+
+.fast.send .mainbg {background: var(--grafite) !important}
+
+.fast.send .sunbar {color: var(--testo-medio);
+ background: var(--nero-pannello) !important}
+
+
+/*==========================================================================
+ 19. messaggi privati, control panel e liste generiche========================================================================== */
+
+#msg .big_list > li,
+#user .big_list > li,
+.cp .big_list > li,
+.reg .list > li,
+table.mainbg tr {background: var(--grafite);
+ border-color: var(--linea-scura)}
+
+#msg .big_list > li:nth-child(even),
+#user .big_list > li:nth-child(even),
+.cp .big_list > li:nth-child(even) {background: #141417}
+
+#msg .big_list .on {border-left: 4px solid var(--viola)}
+
+.reg {padding: 5px;
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-media)}
+
+.alert,
+.info {padding: 10px;
+ color: var(--testo-chiaro);
+ border: 1px solid rgba(255, 255, 255, .08)}
+
+.alert {background: #642F37 !important}
+
+.info {background: var(--viola-scuro) !important}
+
+.popup {color: var(--testo-medio);
+ background: var(--nero-pannello);
+ border: 1px solid var(--linea-media);
+ box-shadow: 0 12px 35px rgba(0, 0, 0, .55)}
+
+.popup > div {background: var(--grafite)}
+
+
+/*==========================================================================
+ 20. footer========================================================================== */
+
+ {width: calc(100% - 40px);
+ max-width: var(--larghezza-skin);
+ margin: 15px auto 30px;
+ padding: 12px;
+ color: var(--testo-spento);
+ background: var(--nero-assoluto);
+ border-top: 1px solid var(--linea-scura);
+ font-size: 8px;
+ text-transform: uppercase;
+ letter-spacing: 1px}
+
+.footer a {color: var(--viola-chiaro)}
+
+
+/*==========================================================================
+ 21. correzioni standard mode========================================================================== */
+
+.avatar {display: inline-block;
+ max-width: 100%}
+
+.post .avatar {display: block}
+
+.list,
+.list,
+.big_list,
+.main_list,
+.side_list,
+.tabs,
+.tabs2,
+.pages,
+.pages2 {list-style: none}
+
+.board .mback,
+.tag .mback,
+.send img,
+#smilies img,
+.up {cursor: pointer}
+
+.plus,
+.minus {display: inline-block;
+ background-position: center;
+ background-repeat: no-repeat}
+
+.topic .plus,
+.topic .minus {display: none}
+
+.justify {text-align: justify !important}
+
+.justify .left,
+.justify .lt,
+.skin_tbl,
+.sidebar,
+.navsub,
+.bb,
+.zz {text-align: left}
+
+.justify .right,
+.justify .rt,
+.yy {text-align: right}
+
+.aa,
+.ww,
+.xx,
+.title.bottom,
+.darkbar {text-align: center}
+
+.reserved,
+div.aa,
+div.bb,
+div.cc,
+div.ww,
+div.xx,
+div.yy,
+div.zz {display: inline-block;
+ vertical-align: middle}
+
+.current_forum {color: var(--testo-chiaro);
+ font-weight: 700}
+
+
+/*==========================================================================
+ 22. responsive========================================================================== */
+
+@media screen and (max-width: 980px) {:root {--colonna-utente: 185px}
+
+ .container,
+ .containersix,
+ .header {width: calc(100% - 20px)}
+
+ .container,
+ .containersix {padding: 12px;
+ border-width: 10px}
+
+ .header {border-width: 9px}
+
+ .header span {padding: 25px 35px;
+ font-size: 46px}
+
+ .menuwrap > .left,
+ .menuwrap > .right {float: none;
+ width: 100%;
+ text-align: center}
+
+ .menuwrap ul {text-align: center}
+
+ .board .bb {width: 50%}
+
+ .board .yy {width: 16%}
+
+ .board .zz {width: 25%}
+
+ .forum .bb {width: 40%}
+
+ .forum .zz {width: 27%}}
+
+@media screen and (max-width: 720px) {.header a {min-height: 150px}
+
+ .header span {padding: 20px;
+ font-size: 38px}
+
+ .menuwrap li {line-height: 28px}
+
+ .menuwrap > .left > li:first-child > a > .avatar {display: none}
+
+ .board .aa,
+ .forum .aa,
+ .board .yy,
+ .forum .xx,
+ .forum .yy {display: none}
+
+ .board .bb,
+ .forum .bb {width: 63%}
+
+ .board .zz,
+ .forum .zz {width: 34%}
+
+ .post {border-width: 9px}
+
+ .post .top .left,
+ .post .center .left,
+ .post .top .right,
+ .post .center .right {display: block;
+ width: 100%;
+ min-width: 0;
+ max-width: none}
+
+ .post .right {padding-left: 0 !important}
+
+ .post .nick {text-align: center}
+
+ .post .details {max-width: 360px;
+ margin: auto}
+
+ .profile .reserved.left,
+ .profile .reserved.right {display: block;
+ width: 100%}
+
+ .tabs.top,
+ .tabs.bottom {top: auto;
+ bottom: auto;
+ margin: 8px auto;
+ text-align: center}}
