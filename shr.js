@@ -3477,15 +3477,15 @@ var WG_CONFIG = {
       var side = d.createElement("aside");
       side.id = "al-side";
       side.className = "al-side";
-      side.setAttribute("aria-label", "Identit\u00e0");
+      side.setAttribute("aria-label", "Portfolio");
       side.innerHTML =
-        '<div class="al-side-head"><span>Identit&agrave;</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-side-body"><p class="al-muted">Caricamento…</p></div>';
+        '<div class="al-side-head"><span>Portfolio</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-side-body"><p class="al-muted">Caricamento…</p></div>';
       var tab = d.createElement("button");
       tab.type = "button";
       tab.id = "al-side-tab";
       tab.className = "al-side-tab";
       tab.setAttribute("aria-controls", "al-side");
-      tab.innerHTML = '<span class="al-tab-k">\u2726</span><span class="al-tab-l">Identit&agrave;</span>';
+      tab.innerHTML = '<span class="al-tab-k">\u2726</span><span class="al-tab-l">Portfolio</span>';
       d.body.appendChild(side);
       d.body.appendChild(tab);
       function set(open) {
@@ -8655,7 +8655,7 @@ var WG_CONFIG = {
             return '<a class="olf-who-i is-pend" href="/?t=' + esc(c.t) + '"><span class="olf-who-pic"><i>⌛</i></span><span><b>' + esc(c.nome) + "</b><small>Scheda in revisione</small></span></a>";
           })
           .join("") +
-        '<div class="olf-who-f"><button type="button" class="olf-who-pf">Apri Identit&agrave;</button>' +
+        '<div class="olf-who-f"><button type="button" class="olf-who-pf">Apri Portfolio</button>' +
         (LIST.length < LIMIT ? '<a class="olf-who-new" href="/?f=' + esc((C.sheetSections || [])[1] || "") + '">+ Nuovo personaggio</a>' : "") +
         "</div>";
       li.appendChild(pop);
@@ -8707,10 +8707,10 @@ var WG_CONFIG = {
     var body = q(".al-side-body", side);
     side.classList.add("olf-pf");
     var head = q(".al-side-head > span", side);
-    if (head) head.textContent = "Identit\u00e0";
-    side.setAttribute("aria-label", "Identit\u00e0");
+    if (head) head.textContent = "Portfolio";
+    side.setAttribute("aria-label", "Portfolio");
     var tl = q(".al-tab-l", tab);
-    if (tl) tl.textContent = "Identit\u00e0";
+    if (tl) tl.textContent = "Portfolio";
     body.innerHTML =
       '<div class="olf-pf-tabs" role="tablist"><button type="button" role="tab" data-p="mine" class="is-on" aria-selected="true">I miei</button><button type="button" role="tab" data-p="camp" aria-selected="false">Tutta l&rsquo;agenzia</button></div>' +
       '<div class="olf-pf-pane" data-p="mine"><p class="al-muted">Caricamento…</p></div>' +
@@ -8833,7 +8833,7 @@ var WG_CONFIG = {
           return (a.n || 99) - (b.n || 99);
         });
       box.innerHTML =
-        '<section class="olf-stars"><h3><span class="olf-stars-k">✦</span> Hall of Fame</h3><p>I nomi che il Mondo delle Ombre non dimentica: lo staff li mette in evidenza.</p>' +
+        '<section class="olf-stars"><h3><span class="olf-stars-k">✦</span> Nomi incisi</h3><p>I nomi che il Mondo delle Ombre non dimentica: lo staff li mette in evidenza.</p>' +
         (fame.length
           ? '<div class="olf-stars-list">' +
             fame
@@ -9194,12 +9194,13 @@ var WG_CONFIG = {
   function portal() {
     var bar = q(".wg-topbar");
     if (!bar || FRAMED || q(".shr-portal-btn")) return;
-    var left = q(".menuwrap ul.left", bar) || bar;
+    var right = q(".menuwrap ul.right", bar) || bar;
     var li = d.createElement("li");
     li.className = "menu shr-portal-li";
     li.innerHTML =
       '<button type="button" class="shr-portal-btn" aria-haspopup="dialog" aria-expanded="false" title="Apri un Portale (Alt+P)"><span class="shr-pb-ring" aria-hidden="true"></span><span class="shr-pb-t">Portale</span></button>';
-    left.insertBefore(li, left.firstChild);
+    var navs = qa(":scope > li.wg-nav", right);
+    right.insertBefore(li, navs.length ? navs[navs.length - 1].nextSibling : right.firstChild);
     var S = C.sections || {};
     portalBox = d.createElement("div");
     portalBox.id = "shr-portal";
@@ -10109,8 +10110,8 @@ var WG_CONFIG = {
     var sky = q(".shr-sky-rune", h);
     if (sky) sky.innerHTML = R("rinascita", "is-sky");
     var lens = q(".shr-lens", h) || h,
-      tx = 0.68,
-      ty = 0.38,
+      tx = 0.5,
+      ty = 0.66,
       x = tx,
       y = ty,
       user = 0,
@@ -10173,8 +10174,8 @@ var WG_CONFIG = {
       if (!RM) {
         if (now - user > 2600) {
           var k = (now - t0) / 1000;
-          tx = 0.62 + Math.sin(k * 0.23) * 0.2;
-          ty = 0.42 + Math.sin(k * 0.31 + 1) * 0.16;
+          tx = 0.5 + Math.sin(k * 0.21) * 0.27;
+          ty = 0.66 + Math.sin(k * 0.33 + 1) * 0.1;
         }
         x += (tx - x) * 0.08;
         y += (ty - y) * 0.08;
