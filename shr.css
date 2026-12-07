@@ -4833,3 +4833,8 @@ html.olf-framed.olf-fr-falo form[name=tagboard] button[name=ffbutton]:hover{filt
 
 /* la finestra: il titolo su una riga */
 .olf-iris-tt b{font-size:17px!important; white-space:nowrap}
+
+/* i messaggi privati nella finestra: via le schede doppie e gli avvisi, restano cartella ed elenco */
+html.olf-framed.olf-fr-msg body#msg .cp>ul.tabs, html.olf-framed.olf-fr-msg body#msg .cp .menu_cp{display:none!important}
+html.olf-framed.olf-fr-msg body#msg .cp .info, html.olf-framed.olf-fr-msg body#msg .cp .main_list dl, html.olf-framed.olf-fr-msg body#msg form[name=inbox]>.title, html.olf-framed.olf-fr-msg body#msg li.notification-link, html.olf-framed.olf-fr-msg body#msg .cp .warning{display:none!important}
+html.olf-framed.olf-fr-msg body#msg{background:radial-gradient(ellipse 90% 40% at 50% 110%, rgba(var(--ember-rgb),.12), transparent 70%), var(--runes) 0 0 / 180px 180px, #0f0b0d!important}
