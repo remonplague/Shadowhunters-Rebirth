@@ -10257,10 +10257,10 @@ var WG_CONFIG = {
      - un blocco [code] diventa un modello con il tasto Copia.
      ===================================================================== */
   var MANUAL = [
-    ["T1", "Ambientazione", "New York, 2027: la Notte delle Rune Spente"],
-    ["T2", "Regolamento", "Come si gioca insieme"],
-    ["T3", "Forgiati nel Fuoco Celeste", "Dadi, azioni, vocazioni, talenti"],
-    ["T4", "La scheda", "Come si scrive, con il modello"],
+    ["81309311", "Ambientazione", "New York, 2027: la Notte delle Rune Spente"],
+    ["81309310", "Regolamento", "Come si gioca insieme"],
+    ["81309309", "Forgiati nel Fuoco Celeste", "Dadi, azioni, vocazioni, talenti"],
+    ["81309308", "La scheda", "Come si scrive, con il modello"],
   ];
   var VOC_ACT = { lama: ["Combattere", "Abbattere"], runista: ["Incidere", "Studiare"], segugio: ["Scrutare", "Mirare"], stregone: ["Percepire", "Comandare"], vampiro: ["Muoversi", "Persuadere"], licantropo: ["Combattere", "Scrutare"], fata: ["Ingannare", "Legare"], veggente: ["Percepire", "Studiare"] };
   var TU_M = { sempre: "Sempre attivo", ronda: "1 volta per ronda", scena: "1 volta per scena", resistere: "Per resistere", "tra le ronde": "Tra le ronde" };
