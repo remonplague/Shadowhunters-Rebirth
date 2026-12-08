@@ -4595,6 +4595,24 @@ html.wg-light .shr-map-k{background:rgba(255,252,246,.9); color:var(--muted)}
 .shr-dc-tip{margin:16px 0 0!important; padding-top:12px; border-top:1px dashed var(--line3); font:400 13px/1.6 var(--f-text); color:var(--muted)}
 .shr-dc-tip a{color:var(--gold-text)!important; font-weight:600}
 
+/* ---------- la carta ricalcata: rive, terre, griglia, Broadway ---------- */
+.shr-map-art .m-d, .shr-map-art .m-land-out{fill-rule:evenodd; clip-rule:evenodd; stroke-linejoin:round}
+.shr-map-art clipPath use{clip-rule:evenodd}
+.shr-map-art .m-shore path{fill:none; stroke-linejoin:round}
+.shr-map-art .m-shore.is-1 path{stroke:rgba(210,176,122,.045); stroke-width:22}
+.shr-map-art .m-shore.is-2 path{stroke:rgba(210,176,122,.07); stroke-width:9}
+.shr-map-art .m-land-out.is-si{fill:#161215}
+.shr-map-art .m-grid.is-soft{stroke:rgba(246,238,228,.035)}
+.shr-map-art .m-broad{fill:none; stroke:rgba(240,205,150,.22); stroke-width:1.2}
+.shr-map-art .m-park{fill-rule:nonzero}
+.shr-map-art .m-lbl{text-anchor:middle}
+html.wg-light .shr-map-art .m-shore.is-1 path{stroke:rgba(110,80,40,.06)}
+html.wg-light .shr-map-art .m-shore.is-2 path{stroke:rgba(110,80,40,.1)}
+html.wg-light .shr-map-art .m-land-out.is-si{fill:#ddd1bb}
+html.wg-light .shr-map-art .m-grid.is-soft{stroke:rgba(40,25,20,.045)}
+html.wg-light .shr-map-art .m-broad{stroke:rgba(140,13,34,.3)}
+.shr-map-art .m-lbl.is-river{font-size:10px; letter-spacing:.25em}
+
 /* =====================================================================
    IL CODICE: i libri del manuale come pagine di un codice antico. Copertina con
    la runa che si traccia, i quattro libri, l'indice che segue la lettura con la
